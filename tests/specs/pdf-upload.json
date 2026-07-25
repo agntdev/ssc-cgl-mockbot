@@ -1,0 +1,30 @@
+[
+  {
+    "name": "PDF upload is protected when no admin is configured",
+    "steps": [
+      {
+        "send": { "callback": "admin:upload" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": { "text": "Only the configured admin can upload a test PDF." }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "PDF CSV fallback explains its columns to the admin guard",
+    "steps": [
+      {
+        "send": { "callback": "pdf:csv" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": { "text": "Only the configured admin can manage imported tests." }
+          }
+        ]
+      }
+    ]
+  }
+]
