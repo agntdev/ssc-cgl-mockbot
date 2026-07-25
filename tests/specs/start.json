@@ -7,7 +7,7 @@
         "expect": [
           {
             "method": "sendMessage",
-            "payload": { "text": "👋 Welcome! Tap a button below to get started." }
+            "payload": { "text": "Prepare for your SSC CGL mock test. You’ll answer 100 bilingual questions in four timed sections. Tap Start mock test when you’re ready." }
           }
         ]
       }
