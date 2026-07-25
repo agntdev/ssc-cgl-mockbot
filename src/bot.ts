@@ -6,10 +6,11 @@ import type { StorageAdapter } from "grammy";
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  attempt?: import("./test-engine.js").Attempt;
+  testSettings?: import("./test-engine.js").TestSettings;
 }
 
-export type Ctx = BotContext<Session>;
+export type Ctx = BotContext<Session> & { env?: { ADMIN_TELEGRAM_ID?: string } };
 
 /**
  * BuildBotOptions lets a runtime-specific ENTRY POINT (never a feature handler)

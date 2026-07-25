@@ -1,0 +1,19 @@
+[
+  {
+    "name": "mock test begins with a bilingual timed reasoning question",
+    "steps": [
+      { "send": { "callback": "test:start" }, "expect": [{ "method": "editMessageText", "payload": { "text": "Your SSC CGL mock has 100 bilingual questions across four sections. You get 35 minutes per section. Each correct answer earns 2 marks, with no negative marking. Your progress is saved if you leave.\n\nSection timings: 4 × 35 minutes." } }] },
+      { "send": { "callback": "test:new" }, "expect": [{ "method": "editMessageText", "payload": { "text": "General Intelligence & Reasoning • Question 1/25\nसामान्य बुद्धिमत्ता एवं तर्कशक्ति\nTime left: 35 min\n\nFind the next number: 2, 4, 6, __\nअगली संख्या ज्ञात करें: 2, 4, 6, __\n\n1. 8\n2. 9\n3. 7\n4. 10" } }] },
+      { "send": { "callback": "test:answer:0" }, "expect": [{ "method": "editMessageText" }] },
+      { "send": { "text": "nine" }, "expect": [{ "method": "sendMessage", "payload": { "text": "Choose an answer with the buttons, or send a number from 1 to 4." } }] }
+    ]
+  },
+  {
+    "name": "a student can save an unfinished test",
+    "steps": [
+      { "send": { "callback": "test:start" }, "expect": [{ "method": "editMessageText" }] },
+      { "send": { "callback": "test:new" }, "expect": [{ "method": "editMessageText" }] },
+      { "send": { "callback": "test:leave" }, "expect": [{ "method": "editMessageText", "payload": { "text": "Your answers are saved. Come back anytime and tap Start mock test to resume." } }] }
+    ]
+  }
+]

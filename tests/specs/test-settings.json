@@ -1,0 +1,16 @@
+[
+  {
+    "name": "test settings safely explain when no admin is configured",
+    "steps": [
+      {
+        "send": { "callback": "test:settings" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": { "text": "Test settings aren't set up for this chat yet. Ask the bot owner to configure the admin Telegram ID." }
+          }
+        ]
+      }
+    ]
+  }
+]
